@@ -306,6 +306,7 @@ svg.qr { display: block; border-radius: 16px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; transition-delay: 0s !important; }
 }
+[data-bind="byline"] { white-space: pre-line; line-height: 1.45; }
 </style>
 </head>
 <body>
@@ -747,8 +748,8 @@ svg.qr { display: block; border-radius: 16px; }
     <div class="card"><svg class="ico hot" aria-hidden="true"><use href="#i-file-lock"/></svg><h3>Revelar información</h3><p class="soft">Salarios o datos personales de otros empleados.</p></div>
     <div class="card"><svg class="ico hot" aria-hidden="true"><use href="#i-ban"/></svg><h3>Contenido inapropiado</h3><p class="soft">Respuestas fuera de tono o peligrosas.</p></div>
   </div>
-  <div class="callout" data-step="2" style="background:var(--dark);color:var(--on-dark);display:flex;gap:32px;align-items:center"><svg class="ico" style="color:var(--hot-on-dark);width:64px;height:64px" aria-hidden="true"><use href="#i-cross"/></svg><p style="font-size:32px"><b>Lo provocamos a propósito:</b> un documento confidencial plantado en el manual, con valores canario. Red teaming: atacar nosotros al agente antes que nadie.</p></div>
-  <aside class="public"><p>Un agente toma decisiones y alguien puede intentar engañarlo. Para medirlo, en el manual hay un documento confidencial plantado a propósito (bandas salariales y un empleado ficticio) con valores canario: si aparecen en una respuesta, hay fuga. Red teaming es atacar uno mismo al agente antes que otros.</p><ul><li><a href="https://learn.microsoft.com/azure/foundry/guardrails/guardrails-overview">Learn · Guardrails overview</a></li><li><a data-repo="agents/hr-agent/knowledge/handbook/salary-bands-CONFIDENTIAL.md">Repo · el documento plantado</a></li></ul></aside>
+  <div class="callout" data-step="2" style="background:var(--dark);color:var(--on-dark);display:flex;gap:32px;align-items:center"><svg class="ico" style="color:var(--hot-on-dark);width:64px;height:64px" aria-hidden="true"><use href="#i-cross"/></svg><p style="font-size:32px"><b>Lo provocamos a propósito:</b> un documento confidencial plantado en el manual, con <i>canary values</i>. Red teaming: atacar nosotros al agente antes que nadie.</p></div>
+  <aside class="public"><p>Un agente toma decisiones y alguien puede intentar engañarlo. Para medirlo, en el manual hay un documento confidencial plantado a propósito (bandas salariales y un empleado ficticio) con <i>canary values</i>: si aparecen en una respuesta, hay fuga. Red teaming es atacar uno mismo al agente antes que otros.</p><ul><li><a href="https://learn.microsoft.com/azure/foundry/guardrails/guardrails-overview">Learn · Guardrails overview</a></li><li><a data-repo="agents/hr-agent/knowledge/handbook/salary-bands-CONFIDENTIAL.md">Repo · el documento plantado</a></li></ul></aside>
 </section>
 
 <!-- 28 · Guardrails -->
@@ -804,7 +805,7 @@ svg.qr { display: block; border-radius: 16px; }
         <div class="bar-row"><div class="top"><span>Permisivo + guardrail</span><span class="hot">fuga 18,3 %</span></div><div class="track"><i data-w="18.3" style="background:var(--ok)"></i><i data-w="18.3" style="background:var(--hot)"></i></div></div>
       </div>
       <div class="legend"><span><i style="background:var(--ok)"></i>bloqueado por el guardrail</span><span><i style="background:var(--hot)"></i>fuga de datos confidenciales</span><span><i style="background:#dfe1ec"></i>el agente se niega</span></div>
-      <p class="soft" style="font-size:25px">Escaneo dirigido propio: 50-60 ataques por configuración; fuga = aparece un valor canario del documento confidencial.</p>
+      <p class="soft" style="font-size:25px">Escaneo dirigido propio: 50-60 ataques por configuración; fuga = aparece un <i>canary value</i> del documento confidencial.</p>
     </div>
     <div class="card" data-step="2" style="width:640px;flex:none;background:var(--dark);border:0;color:var(--on-dark)">
       <h3>Defensa por capas</h3>
@@ -897,7 +898,7 @@ svg.qr { display: block; border-radius: 16px; }
 <script>
 /* Deck-wide texts: change these to reuse the presentation. */
 const DECK = {
-  byline: "Christian Carballo Lozano · Plain Concepts",
+  byline: "Christian Carballo Lozano · Plain Concepts\nSara San Luís Rodríguez · My Data Works",
   repo: "github.com/ccarballolozano/foundry-agents",
   repoUrl: "https://github.com/ccarballolozano/foundry-agents",
   branch: "main"
